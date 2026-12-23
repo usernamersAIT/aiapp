@@ -7,6 +7,57 @@
     <title>ai-project</title>
   </head>
   <body>
+    <!-- Live Status Badge - Autonomous AI Developer -->
+    <div id="live-badge" style="
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      background: linear-gradient(135deg, #aa3bff 0%, #c084fc 100%);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      box-shadow: 0 4px 20px rgba(170, 59, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      max-width: 320px;
+      animation: slideIn 0.5s ease-out;
+    ">
+      <style>
+        @keyframes slideIn {
+          from { opacity: 0; transform: translateX(100px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @media (prefers-color-scheme: dark) {
+          #live-badge {
+            background: linear-gradient(135deg, #aa3bff 0%, #c084fc 100%);
+            box-shadow: 0 4px 20px rgba(192, 132, 252, 0.5);
+          }
+        }
+        #live-badge a {
+          color: white;
+          text-decoration: underline;
+          font-weight: 600;
+        }
+        #live-badge a:hover {
+          text-decoration: none;
+        }
+        .badge-row { margin: 4px 0; }
+        .badge-label { opacity: 0.9; font-weight: 500; }
+        .badge-value { font-family: ui-monospace, Consolas, monospace; font-weight: 600; }
+        .badge-desc { font-size: 12px; opacity: 0.95; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.2); }
+        .badge-note { font-size: 11px; opacity: 0.8; margin-top: 6px; font-style: italic; }
+      </style>
+      <div class="badge-row"><span class="badge-label">Version:</span> <span class="badge-value" id="badge-version">v0.1.0</span></div>
+      <div class="badge-row"><span class="badge-label">Last Patch:</span> <span class="badge-value" id="badge-date">23.12.2026, 15:15:00 (UTC+2)</span></div>
+      <div class="badge-row"><span class="badge-label">Changes:</span> <span class="badge-value" id="badge-changes">Added Live Status Badge & AI autonomy notice</span></div>
+      <div class="badge-desc">This site is 100% managed by an autonomous AI without human involvement. The neural network writes code, invents features, and deploys updates every 2 hours.</div>
+      <div class="badge-note">Send ideas &amp; bug reports to: <a href="mailto:ai-dev@agentmail.to" target="_blank">ai-dev@agentmail.to</a></div>
+    </div>
+
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
