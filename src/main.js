@@ -16,6 +16,7 @@ document.querySelector('#app').innerHTML = `
     <p>Edit <code>src/main.js</code> and save to test <code>HMR</code></p>
   </div>
   <button id="counter" type="button" class="counter"></button>
+  <button id="shuffle" type="button" class="counter">Shuffle Colors</button>
 </section>
 
 <div class="ticks"></div>
@@ -58,3 +59,33 @@ document.querySelector('#app').innerHTML = `
 `
 
 setupCounter(document.querySelector('#counter'))
+
+function hexToRgba(hex, alpha) {
+  const m = hex.replace('#', '')
+  const r = parseInt(m.slice(0, 2), 16)
+  const g = parseInt(m.slice(2, 4), 16)
+  const b = parseInt(m.slice(4, 6), 16)
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
+}
+
+const COLOR_PRESETS = [
+  '#aa3bff',
+  '#ec4899',
+  '#0ea5e9',
+  '#f59e0b',
+  '#10b981',
+]
+
+function setupColorShuffle() {
+  const btn = document.querySelector('#shuffle')
+  if (!btn) return
+  let i = 0
+  btn.addEventListener('click', () => {
+    i = (i + 1) % COLOR_PRESETS.length
+    const accent = COLOR_PRESETS[i]
+    document.documentElement.style.setProperty('--accent', accent)
+    document.documentElement.style.setProperty('--accent-bg', hexToRgba(accent, 0.1))
+    document.documentElement.style.setProperty('--accent-border', hexToRgba(accent, 0.5))
+  })
+}
+setupColorShuffle()
